@@ -169,6 +169,21 @@ const NUTRITION_PRODUCTS: Product[] = [
     image: '/images/assets/tr51.png',
     category: 'mahsulotlar',
   },
+  
+{
+    name: 'Mango va pitahaya ta’mli O‘simlik ichimligi',
+    vp: 19.95,
+    recommendedPrice: 398838,
+    price25: 315961,
+    price35: 282810,
+    price42: 259604,
+    price50: 233083,
+    likes: 14,
+    unlikes: 2,
+    image: 'https://uz.myfiluet.com/images/thumbs/0000688_travnoj-napitok-so-vkusom-mango-i-pitahaj_360.png',
+    category: 'mahsulotlar',
+  },
+  
   {
     name: 'Aloe',
     vp: 24.95,
@@ -287,6 +302,8 @@ const NUTRITION_PRODUCTS: Product[] = [
     image: 'https://uz.myfiluet.com/images/thumbs/0000680_kollagen-bti-kompleks_380.png',
     category: 'mahsulotlar',
   },
+
+ 
   
 ];
 
