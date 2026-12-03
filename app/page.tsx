@@ -9,6 +9,7 @@ import { Footer } from '@/components/footer';
 import { CopyShareButtons } from '@/components/copy-share-buttons';
 import { useLanguage, LanguageProvider } from '@/lib/LanguageContext';
 import { PRODUCTS_DATA } from '@/data/products';
+import { fetchProducts } from '@/lib/remote-data';
 import { Search, ArrowUpDown } from 'lucide-react';
 
 type CatalogType = 'mahsulotlar' | 'kosmetika' | 'boshqa';
@@ -32,9 +33,18 @@ function HomeContent() {
   const [quantities, setQuantities] = useState<string[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [sortType, setSortType] = useState<SortType>('default');
+  const [catalog, setCatalog] = useState(PRODUCTS_DATA);
 
   useEffect(() => {
     setMounted(true);
+    // Narxlar admin paneldan (API) olinadi; ishlamasa standart ro'yxat qoladi
+    let alive = true;
+    fetchProducts().then((data) => {
+      if (alive && data) setCatalog(data);
+    });
+    return () => {
+      alive = false;
+    };
   }, []);
 
   function getDiscountedPrice(product: any, discountValue: number) {
@@ -52,7 +62,7 @@ function HomeContent() {
     }
   }
 
-  const allProducts = PRODUCTS_DATA[catalogType];
+  const allProducts = catalog[catalogType];
   
   // 🔍 useMemo bilan filtrlash va saralash
   const filteredProducts = useMemo(() => {

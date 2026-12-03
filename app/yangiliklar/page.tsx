@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { ArrowLeft, Calendar, ArrowRight } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { fetchNews } from '@/lib/remote-data';
 
 const NEWS_ITEMS = [
   {
@@ -106,6 +107,18 @@ O’z hududingizda alohida axlat yig’ish punktlarini topish, uyingiz yonida es
 export default function YangilikalarPage() {
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  // Standart: kod ichidagi ro'yxat (3, 5, 6 yashirilgan). API ishlasa — admin paneldagi faol yangiliklar.
+  const [items, setItems] = useState(() => NEWS_ITEMS.filter((n) => ![3, 5, 6].includes(n.id)));
+
+  useEffect(() => {
+    let alive = true;
+    fetchNews().then((data) => {
+      if (alive && data) setItems(data);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   const handleSubscribe = async () => {
     try {
@@ -144,7 +157,7 @@ export default function YangilikalarPage() {
       {/* Content */}
       <div className="max-w-6xl mx-auto px-4 py-8 md:py-12">
         {/* Featured News */}
-        {NEWS_ITEMS.length > 0 && (
+        {items.length > 0 && (
           <div className="mb-12">
             <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">
               Eng yangi yangiliklar
@@ -152,27 +165,27 @@ export default function YangilikalarPage() {
             <div className="bg-white dark:bg-slate-900 rounded-xl border border-green-200 dark:border-green-900 overflow-hidden hover:shadow-lg transition-shadow">
               <div className="md:flex">
                 <div className="md:w-2/5 bg-green-50 dark:bg-slate-800 flex items-center justify-center p-8 text-5xl">
-                  {NEWS_ITEMS[0].image}
+                  {items[0].image}
                 </div>
                 <div className="p-6 md:p-8 md:w-3/5">
                   <div className="flex items-center gap-2 mb-3">
                     <span className="inline-block px-3 py-1 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 text-xs font-semibold rounded-full">
-                      {NEWS_ITEMS[0].category}
+                      {items[0].category}
                     </span>
                     <span className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1">
                       <Calendar size={14} />
-                      {NEWS_ITEMS[0].date}
+                      {items[0].date}
                     </span>
                   </div>
                   <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-3">
-                    {NEWS_ITEMS[0].title}
+                    {items[0].title}
                   </h3>
                   <p className="text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
-                    {NEWS_ITEMS[0].description}
+                    {items[0].description}
                   </p>
                   <details className="mt-2">
                     <summary className="text-green-600 dark:text-green-400 font-semibold hover:underline cursor-pointer">Ko'proq o'qish</summary>
-                    <p className="text-slate-600 dark:text-slate-300 mt-2 whitespace-pre-line">{NEWS_ITEMS[0].content}</p>
+                    <p className="text-slate-600 dark:text-slate-300 mt-2 whitespace-pre-line">{items[0].content}</p>
                   </details>
                 </div>
               </div>
@@ -186,8 +199,7 @@ export default function YangilikalarPage() {
             Boshqa yangiliklar
           </h2>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {NEWS_ITEMS.slice(1)
-              .filter((news) => ![3, 5, 6].includes(news.id))
+            {items.slice(1)
               .map((news) => (
               <div
                 key={news.id}

@@ -1,7 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ExternalLink } from 'lucide-react';
+
+const ADMIN_URL = process.env.NEXT_PUBLIC_ADMIN_URL || 'https://6a70174330801.xvest4.ru/Admin/#/hl/products';
 
 export default function AdminPage() {
   return (
@@ -22,13 +24,26 @@ export default function AdminPage() {
       {/* Content */}
       <div className="max-w-4xl mx-auto px-4 py-8 md:py-12">
         <div className="bg-white dark:bg-slate-900 rounded-xl border border-green-100 dark:border-green-900 p-12 text-center">
-          <p className="text-slate-600 dark:text-slate-400 mb-4">Admin panel hozircha ishlab turitgan emas</p>
-          <Link
-            href="/"
-            className="inline-block px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
-          >
-            Bosh sahifaga qaytish
-          </Link>
+          <p className="text-slate-600 dark:text-slate-400 mb-6">
+            Mahsulotlar, narxlar va yangiliklar yagona Print Work admin panelida boshqariladi.
+            O&apos;zgarishlar saytda taxminan 1 daqiqada ko&apos;rinadi.
+          </p>
+          <div className="flex flex-wrap gap-3 justify-center">
+            <a
+              href={ADMIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+            >
+              Admin panelni ochish <ExternalLink size={16} />
+            </a>
+            <Link
+              href="/"
+              className="inline-block px-6 py-2 border border-green-600 text-green-700 dark:text-green-400 rounded-lg hover:bg-green-50 dark:hover:bg-green-950 transition-colors"
+            >
+              Bosh sahifaga qaytish
+            </Link>
+          </div>
         </div>
       </div>
     </main>
