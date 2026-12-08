@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 
-const ADMIN_URL = process.env.NEXT_PUBLIC_ADMIN_URL || 'https://6a70174330801.xvest4.ru/Admin/#/hl/products';
+const ADMIN_URL = process.env.NEXT_PUBLIC_ADMIN_URL || 'https://6b0d6eccaf321.clouduz.ru/Admin/#/hl/products';
 
 export default function AdminPage() {
   return (

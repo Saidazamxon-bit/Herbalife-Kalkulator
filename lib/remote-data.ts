@@ -2,7 +2,7 @@
 // API ishlamasa yoki bo'sh bo'lsa — data/products.ts dagi standart ro'yxat qoladi.
 
 export const HERBALIFE_API = (
-  process.env.NEXT_PUBLIC_HERBALIFE_API || 'https://6a70174330801.xvest4.ru/Herbalife/api'
+  process.env.NEXT_PUBLIC_HERBALIFE_API || 'https://6b0d6eccaf321.clouduz.ru/Herbalife/api'
 ).replace(/\/+$/, '');
 
 async function getJson<T>(path: string): Promise<T | null> {
