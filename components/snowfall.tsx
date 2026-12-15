@@ -75,11 +75,12 @@ export function Snowfall() {
     const makeFlake = (randomY: boolean): Flake => ({
       x: Math.random() * width,
       y: randomY ? Math.random() * height : -10,
-      r: Math.random() * 3 + 1.5,
-      speed: Math.random() * 0.8 + 0.4,
-      drift: Math.random() * 0.6 + 0.2,
+      // Uzoqdagi parchalar kichik va sekin, yaqindagilari kattaroq
+      r: Math.random() * Math.random() * 3.2 + 1.2,
+      speed: Math.random() * 0.3 + 0.25,
+      drift: Math.random() * 0.4 + 0.15,
       phase: Math.random() * Math.PI * 2,
-      opacity: Math.random() * 0.5 + 0.5,
+      opacity: Math.random() * 0.35 + 0.65,
       vx: 0,
     });
 
@@ -210,14 +211,34 @@ export function Snowfall() {
     };
 
     // ---------- Chizish ----------
+    // Haqiqiy qordek mayin parcha: oq, chetlari xira. Oq fonda ham ko'rinishi
+    // uchun atrofida juda yengil kulrang soya bor. Bir marta chizib, keyin
+    // nusxasini ishlatamiz (tezroq ishlaydi).
+    const SPRITE = 32;
+    const sprite = document.createElement('canvas');
+    sprite.width = sprite.height = SPRITE * 2;
+    const sctx = sprite.getContext('2d')!;
+    const c = SPRITE;
+    const halo = sctx.createRadialGradient(c, c, 0, c, c, c);
+    halo.addColorStop(0, 'rgba(100, 116, 139, 0.35)');
+    halo.addColorStop(0.45, 'rgba(100, 116, 139, 0.12)');
+    halo.addColorStop(1, 'rgba(100, 116, 139, 0)');
+    sctx.fillStyle = halo;
+    sctx.fillRect(0, 0, SPRITE * 2, SPRITE * 2);
+    const core = sctx.createRadialGradient(c, c, 0, c, c, c * 0.5);
+    core.addColorStop(0, 'rgba(255, 255, 255, 1)');
+    core.addColorStop(0.6, 'rgba(255, 255, 255, 0.95)');
+    core.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    sctx.fillStyle = core;
+    sctx.beginPath();
+    sctx.arc(c, c, c * 0.5, 0, Math.PI * 2);
+    sctx.fill();
+
     const drawFlake = (x: number, y: number, r: number, opacity: number) => {
-      ctx.beginPath();
-      ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(147, 197, 253, ${opacity})`;
-      ctx.fill();
-      ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
-      ctx.lineWidth = 0.8;
-      ctx.stroke();
+      const size = r * 4;
+      ctx.globalAlpha = opacity;
+      ctx.drawImage(sprite, x - size / 2, y - size / 2, size, size);
+      ctx.globalAlpha = 1;
     };
 
     const drawPiles = (rects: { el: HTMLElement; rect: DOMRect }[], occ: Occ) => {
@@ -245,17 +266,17 @@ export function Snowfall() {
         ctx.lineTo(rect.right, rect.top + 1);
         ctx.closePath();
 
-        ctx.shadowColor = 'rgba(59, 130, 246, 0.45)';
-        ctx.shadowBlur = 8;
-        ctx.shadowOffsetY = -1;
+        ctx.shadowColor = 'rgba(100, 116, 139, 0.35)';
+        ctx.shadowBlur = 6;
+        ctx.shadowOffsetY = 0;
         const grad = ctx.createLinearGradient(0, rect.top - MAX_PILE, 0, rect.top);
         grad.addColorStop(0, '#ffffff');
-        grad.addColorStop(1, '#e0f2fe');
+        grad.addColorStop(1, '#f8fafc');
         ctx.fillStyle = grad;
         ctx.fill();
         ctx.shadowBlur = 0;
         ctx.shadowOffsetY = 0;
-        ctx.strokeStyle = 'rgba(147, 197, 253, 0.9)';
+        ctx.strokeStyle = 'rgba(226, 232, 240, 0.9)';
         ctx.lineWidth = 1;
         ctx.stroke();
         ctx.restore();
@@ -282,7 +303,7 @@ export function Snowfall() {
         const prevY = f.y;
         f.phase += 0.01 * dt;
         f.vx *= Math.pow(0.97, dt);
-        f.y += f.speed * (f.r / 2) * dt;
+        f.y += f.speed * (0.6 + f.r * 0.35) * dt;
         f.x += (Math.sin(f.phase) * f.drift + f.vx) * dt;
 
         // Qor quti ustiga tushdimi?
@@ -443,7 +464,7 @@ export function Snowfall() {
         />
       )}
       {enabled && hint && (
-        <div className="fixed bottom-[4.5rem] right-4 z-50 rounded-xl bg-sky-500 text-white text-sm font-semibold px-3 py-2 shadow-lg animate-bounce">
+        <div className="fixed bottom-[4.5rem] right-4 z-50 rounded-xl bg-white text-slate-700 border border-slate-200 text-sm font-semibold px-3 py-2 shadow-lg animate-bounce">
           📱 Telefonni silkiting!
         </div>
       )}
@@ -454,8 +475,8 @@ export function Snowfall() {
         aria-label={enabled ? "Qorni o'chirish" : 'Qorni yoqish'}
         className={`fixed bottom-4 right-4 z-50 h-11 w-11 rounded-full shadow-lg border-2 text-xl flex items-center justify-center transition-all hover:scale-110 ${
           enabled
-            ? 'bg-sky-500 border-sky-300 text-white'
-            : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 opacity-70'
+            ? 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-600'
+            : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 opacity-60 grayscale'
         }`}
       >
         ❄️
