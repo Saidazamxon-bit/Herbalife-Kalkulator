@@ -23,7 +23,7 @@ export default function AdminPage() {
 
       {/* Content */}
       <div className="max-w-4xl mx-auto px-4 py-8 md:py-12">
-        <div className="bg-white dark:bg-slate-900 rounded-xl border border-green-100 dark:border-green-900 p-12 text-center">
+        <div data-snow-surface className="relative bg-white dark:bg-slate-900 rounded-xl border border-green-100 dark:border-green-900 p-12 text-center">
           <p className="text-slate-600 dark:text-slate-400 mb-6">
             Mahsulotlar, narxlar va yangiliklar yagona Print Work admin panelida boshqariladi.
             O&apos;zgarishlar saytda taxminan 1 daqiqada ko&apos;rinadi.

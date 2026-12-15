@@ -50,7 +50,7 @@ export default function SozlamalarPage() {
       {/* Content */}
       <div className="max-w-4xl mx-auto px-4 py-8 md:py-12 space-y-6">
         {/* Theme Card */}
-        <div className="bg-white dark:bg-slate-900 rounded-xl border border-green-100 dark:border-green-900 p-6 shadow-sm hover:shadow-md transition-shadow">
+        <div data-snow-surface className="relative bg-white dark:bg-slate-900 rounded-xl border border-green-100 dark:border-green-900 p-6 shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-lg bg-green-50 dark:bg-green-950 flex items-center justify-center">
@@ -83,7 +83,7 @@ export default function SozlamalarPage() {
         </div>
 
         {/* Language Settings */}
-        <div className="bg-white dark:bg-slate-900 rounded-xl border border-green-100 dark:border-green-900 p-6 shadow-sm hover:shadow-md transition-shadow">
+        <div data-snow-surface className="relative bg-white dark:bg-slate-900 rounded-xl border border-green-100 dark:border-green-900 p-6 shadow-sm hover:shadow-md transition-shadow">
           <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-4">{t.language}</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             {([

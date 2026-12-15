@@ -162,8 +162,8 @@ export default function YangilikalarPage() {
             <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">
               Eng yangi yangiliklar
             </h2>
-            <div data-snow-surface className="bg-white dark:bg-slate-900 rounded-xl border border-green-200 dark:border-green-900 overflow-hidden hover:shadow-lg transition-shadow">
-              <div className="md:flex">
+            <div data-snow-surface className="relative bg-white dark:bg-slate-900 rounded-xl border border-green-200 dark:border-green-900 hover:shadow-lg transition-shadow">
+              <div className="md:flex rounded-xl overflow-hidden">
                 <div className="md:w-2/5 bg-green-50 dark:bg-slate-800 flex items-center justify-center p-8 text-5xl">
                   {items[0].image}
                 </div>
@@ -203,9 +203,10 @@ export default function YangilikalarPage() {
               .map((news) => (
               <div
                 key={news.id}
-                className="bg-white dark:bg-slate-900 rounded-lg border border-green-100 dark:border-green-900 overflow-hidden hover:shadow-md hover:border-green-300 dark:hover:border-green-700 transition-all hover:-translate-y-1"
+                data-snow-surface
+                className="relative bg-white dark:bg-slate-900 rounded-lg border border-green-100 dark:border-green-900 hover:shadow-md hover:border-green-300 dark:hover:border-green-700 transition-all hover:-translate-y-1"
               >
-                <div className="h-40 bg-gradient-to-br from-green-50 to-green-100 dark:from-slate-800 dark:to-slate-700 flex items-center justify-center text-4xl">
+                <div className="h-40 rounded-t-lg bg-gradient-to-br from-green-50 to-green-100 dark:from-slate-800 dark:to-slate-700 flex items-center justify-center text-4xl">
                   {news.image}
                 </div>
                 <div className="p-5">
