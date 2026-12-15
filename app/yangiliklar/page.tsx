@@ -162,7 +162,7 @@ export default function YangilikalarPage() {
             <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">
               Eng yangi yangiliklar
             </h2>
-            <div className="bg-white dark:bg-slate-900 rounded-xl border border-green-200 dark:border-green-900 overflow-hidden hover:shadow-lg transition-shadow">
+            <div data-snow-surface className="bg-white dark:bg-slate-900 rounded-xl border border-green-200 dark:border-green-900 overflow-hidden hover:shadow-lg transition-shadow">
               <div className="md:flex">
                 <div className="md:w-2/5 bg-green-50 dark:bg-slate-800 flex items-center justify-center p-8 text-5xl">
                   {items[0].image}

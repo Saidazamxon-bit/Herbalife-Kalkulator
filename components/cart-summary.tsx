@@ -24,7 +24,7 @@ export function CartSummary({
 }: CartSummaryProps) {
   if (isFloating) {
     return (
-      <div className="fixed top-[256px] right-4 z-30 bg-white dark:bg-slate-900 rounded-xl shadow-xl border-2 border-green-200 dark:border-green-900 p-4 max-w-xs hidden lg:block">
+      <div data-snow-surface data-snow-occluder className="fixed top-[256px] right-4 z-30 bg-white dark:bg-slate-900 rounded-xl shadow-xl border-2 border-green-200 dark:border-green-900 p-4 max-w-xs hidden lg:block">
         <div className="flex items-center gap-2 mb-3">
           <ShoppingCart className="w-5 h-5 text-green-600 dark:text-green-400" />
           <h3 className="font-bold text-slate-900 dark:text-white">Tanlangan</h3>
