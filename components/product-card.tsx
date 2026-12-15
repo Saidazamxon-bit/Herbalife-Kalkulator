@@ -65,7 +65,7 @@ export function ProductCard({
   return (
     <div data-snow-surface className="flex flex-col h-full bg-white dark:bg-slate-900 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden hover:-translate-y-0.5 border border-green-100 dark:border-green-900">
       {/* Image Container */}
-      <div className="relative w-full h-36 sm:h-40 bg-green-50 dark:bg-slate-800 flex items-center justify-center overflow-hidden">
+      <div className="relative w-full h-36 sm:h-40 bg-white dark:bg-slate-800 flex items-center justify-center overflow-hidden">
         <img
           src={product.image}
           alt={product.name}
