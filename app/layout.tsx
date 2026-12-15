@@ -2,6 +2,7 @@
 
 import './globals.css';
 import { LanguageProvider } from '@/lib/LanguageContext';
+import { Snowfall } from '@/components/snowfall';
 import { Inter, Fira_Code } from 'next/font/google';
 
 const inter = Inter({
@@ -26,6 +27,7 @@ export default function RootLayout({
       <body>
         <LanguageProvider>
           {children}
+          <Snowfall />
         </LanguageProvider>
       </body>
     </html>
