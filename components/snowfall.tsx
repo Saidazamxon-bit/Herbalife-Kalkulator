@@ -39,7 +39,6 @@ interface Pile {
 }
 
 const STORAGE_KEY = 'snowfall-enabled';
-const HINT_KEY = 'snow-shake-hint-shown';
 const COL = 4; // qor qatlami ustunining kengligi (px)
 const MAX_PILE = 16; // qor qatlamining eng katta qalinligi (px)
 const PILE_PAD = 6; // soya uchun qatlam canvasi tepasidagi bo'sh joy
@@ -88,7 +87,6 @@ export function Snowfall() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [enabled, setEnabled] = useState(true);
   const [mounted, setMounted] = useState(false);
-  const [hint, setHint] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -491,21 +489,6 @@ export function Snowfall() {
     return cleanup;
   }, [mounted, enabled]);
 
-  // Telefonda bir marta "silkiting" maslahatini ko'rsatamiz
-  useEffect(() => {
-    if (!mounted || !enabled) return;
-    if (!('ontouchstart' in window) || localStorage.getItem(HINT_KEY)) return;
-    const show = window.setTimeout(() => setHint(true), 6000);
-    const hide = window.setTimeout(() => {
-      setHint(false);
-      localStorage.setItem(HINT_KEY, '1');
-    }, 12000);
-    return () => {
-      window.clearTimeout(show);
-      window.clearTimeout(hide);
-    };
-  }, [mounted, enabled]);
-
   const toggle = () => {
     setEnabled((prev) => {
       localStorage.setItem(STORAGE_KEY, String(!prev));
@@ -523,11 +506,6 @@ export function Snowfall() {
           aria-hidden="true"
           className="fixed inset-0 z-[45] pointer-events-none"
         />
-      )}
-      {enabled && hint && (
-        <div className="fixed bottom-[4.5rem] right-4 z-50 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-100 border border-slate-200 dark:border-slate-600 text-sm font-semibold px-3 py-2 shadow-lg animate-bounce">
-          📱 Telefonni silkiting!
-        </div>
       )}
       <button
         type="button"
